@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workly — Симулятор офисного шума</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+
+    <div class="container">
+
+        <!-- ================= HEADER ================= -->
+
+        <header>
+
+            <div class="logo">
+                <h1>Workly</h1>
+                <p>Симулятор офисного шума</p>
+            </div>
+
+          <button class="info-btn" id="infoButton">
+    <i class="fa-solid fa-circle-question"></i>
+    Что такое офисный шум?
+</button>
+
+        </header>
+
+        <!-- ================= HERO ================= -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <h2>
+                    Симулятор офисного шума —
+                    <br>
+                    попробуй прямо сейчас!
+                </h2>
+
+                <button id="playButton" class="play-btn">
+                    <i id="playIcon" class="fa-solid fa-play"></i>
+                </button>
+
+                <p class="hint">
+                    Нажмите, чтобы включить офисную атмосферу
+                </p>
+
+                <div class="timer">
+                    <span>Уже работает:</span>
+                    <h3 id="time">00:00:00</h3>
+                </div>
+
+            </div>
+            <div class="history">
+
+    <h3>История работы</h3>
+
+    <ul id="historyList">
+        <li>История пока пуста</li>
+    </ul>
+
+</div>
+        </section>
+
+        <!-- ================= КАРТОЧКИ ================= -->
+
+        <section class="cards">
+
+            <!-- Левая -->
+
+            <div class="card">
+
+                <h3>🚀 Преимущества нашего симулятора</h3>
+
+                <ul>
+                    <li>Без рекламы и пауз.</li>
+                    <li>Высокое качество звука.</li>
+                    <li>Работает прямо в браузере.</li>
+                    <li>Современный минималистичный интерфейс.</li>
+                    <li>Помогает сосредоточиться на работе или учебе.</li>
+                </ul>
+
+            </div>
+
+            <!-- Правая -->
+
+            <div class="card">
+
+                <h3>Примеры офисного шума</h3>
+
+                <div class="sound-grid">
+
+                    <button class="sound-btn" data-sound="people.mp3">
+                        <span>
+                            <i class="fa-solid fa-users"></i>
+                            Разговоры коллег
+                        </span>
+
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+
+                    <button class="sound-btn" data-sound="keyboard.mp3">
+                        <span>
+                            <i class="fa-solid fa-keyboard"></i>
+                            Клавиатура
+                        </span>
+
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+
+                    <button class="sound-btn" data-sound="phone.mp3">
+                        <span>
+                            <i class="fa-solid fa-phone"></i>
+                            Телефон
+                        </span>
+
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+
+                    <button class="sound-btn" data-sound="printer.mp3">
+                        <span>
+                            <i class="fa-solid fa-print"></i>
+                            Принтер
+                        </span>
+
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+
+                    <button class="sound-btn" data-sound="footsteps.mp3">
+                        <span>
+                            <i class="fa-solid fa-shoe-prints"></i>
+                            Шаги
+                        </span>
+
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+
+                    <button class="sound-btn" data-sound="door.mp3">
+                        <span>
+                            <i class="fa-solid fa-door-closed"></i>
+                            Дверь
+                        </span>
+
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+
+                    <button class="sound-btn" data-sound="fan.mp3">
+                        <span>
+                            <i class="fa-solid fa-fan"></i>
+                            Кондиционер
+                        </span>
+
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+
+                    <button class="sound-btn" data-sound="coffee.mp3">
+                        <span>
+                            <i class="fa-solid fa-mug-hot"></i>
+                            Кофемашина
+                        </span>
+
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- Главный фоновый звук -->
+
+    <audio id="officeSound" loop>
+        <source src="sounds/office.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+    <!-- Окно -->
+
+<div id="infoModal" class="modal hidden">
+    <div class="modal-content">
+        <span id="closeModal" class="close">&times;</span>
+
+        <h2>Что такое офисный шум?</h2>
+
+        <p>
+            Офисный шум — это фоновая атмосфера рабочего пространства.
+        </p>
+
+        <p>В неё входят:</p>
+
+        <ul>
+            <li>разговоры коллег</li>
+            <li>клавиатура</li>
+            <li>телефонные звонки</li>
+            <li>принтер</li>
+            <li>кондиционер</li>
+            <li>шаги</li>
+            <li>кофемашина</li>
+        </ul>
+
+        <p>
+            Такие звуки помогают многим людям лучше концентрироваться во время работы и учебы.
+        </p>
+    </div>
+</div>
+
+
+</body>
+
+
+
+</html>
